@@ -1,0 +1,50 @@
+# Makefile simplificado para Windows (sem dependências externas)
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -Iinclude -DSIMPLE_VERSION
+LDFLAGS = -lws2_32
+
+# Diretórios
+SRC_DIR = src
+INCLUDE_DIR = include
+OBJ_DIR = obj
+BIN_DIR = bin
+
+# Arquivos fonte (versão simples)
+SOURCES = $(SRC_DIR)/crypto_simple.c $(SRC_DIR)/xml_processor_simple.c $(SRC_DIR)/legacy_system_simple.c $(SRC_DIR)/middleware_simple.c
+OBJECTS = $(SOURCES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+
+# Executável
+TARGET = $(BIN_DIR)/middleware_simple.exe
+
+# Regra principal
+all: directories $(TARGET)
+
+# Criar diretórios
+directories:
+	@if not exist "$(OBJ_DIR)" mkdir "$(OBJ_DIR)"
+	@if not exist "$(BIN_DIR)" mkdir "$(BIN_DIR)"
+
+# Criar executável
+$(TARGET): $(OBJECTS)
+	$(CC) $(OBJECTS) -o $@ $(LDFLAGS)
+	@echo Build concluído: $(TARGET)
+
+# Compilar arquivos objeto
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Limpeza
+clean:
+	@if exist "$(OBJ_DIR)" rmdir /s /q "$(OBJ_DIR)"
+	@if exist "$(BIN_DIR)" rmdir /s /q "$(BIN_DIR)"
+	@echo Arquivos temporários removidos
+
+# Executar
+run: $(TARGET)
+	$(TARGET)
+
+# Debug
+debug: CFLAGS += -g -DDEBUG
+debug: clean $(TARGET)
+
+.PHONY: all clean run debug directories

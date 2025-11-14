@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LegacyRequest>
+  <Operation>CREATE_CLIENT</Operation>
+  <Timestamp>1699123456</Timestamp>
+  <Client>
+    <Nome>João Silva</Nome>
+    <Email>joao.silva@empresa.com</Email>
+    <CPF>
+      <EncryptedData>YWJjZGVmZ2hpams1MjM0NTY3ODkwYWJjZGVmZ2hpams=</EncryptedData>
+      <IV>MTIzNDU2Nzg5MGFiY2RlZg==</IV>
+      <Algorithm>AES-256-CBC</Algorithm>
+    </CPF>
+  </Client>
+</LegacyRequest>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LegacyResponse>
+  <Status>SUCCESS</Status>
+  <Timestamp>1699123457</Timestamp>
+  <Operation>CLIENT_CREATED</Operation>
+  <Result>
+    <ClientID>1001</ClientID>
+    <Message>Cliente cadastrado com sucesso no sistema legado</Message>
+    <ProcessedBy>LegacySystem v1.0</ProcessedBy>
+  </Result>
+</LegacyResponse>

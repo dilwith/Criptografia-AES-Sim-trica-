@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LegacyRequest>
+  <Operation>QUERY_CLIENT</Operation>
+  <Timestamp>1699123500</Timestamp>
+  <Query>
+    <ClientID>1001</ClientID>
+  </Query>
+</LegacyRequest>
